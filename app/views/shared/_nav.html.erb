@@ -1,0 +1,32 @@
+<nav class="fixed top-0 left-0 w-full h-16  z-50 bg-[#3a3044] p-4">
+  <div class="max-w-screen-xl mx-auto flex justify-between items-center">
+    <a href="/" class="text-white text-2xl hover:text-[#c89d76] font-semibold">FitMeal</a>
+    
+    <ul class="flex space-x-4">
+      <% if logged_in? %> <!-- If user is logged in -->
+        <li>
+          <%= link_to 'Home', root_path, class: 'text-white hover:bg-[#c89d76] px-3 py-2 rounded-md text-sm font-medium' %>
+        </li>
+        <li><%= link_to "Meal Cards", meal_cards_path, class: "text-white hover:bg-[#c89d76] px-3 py-2 rounded-md text-sm font-medium" %></li>
+        <li><%= link_to "Meal Logs", meal_logs_path, class: "text-white hover:bg-[#c89d76] px-3 py-2 rounded-md text-sm font-medium" %></li>
+        <li><%= link_to "Fitness Logs", fitness_logs_path, class: "text-white hover:bg-[#c89d76] px-3 py-2 rounded-md text-sm font-medium hover:underline" %></li>
+        <li>
+          <%= link_to user_path(current_user), class: 'bg-[#c89d76] text-white rounded-full w-10 h-10 flex items-center justify-center text-sm font-bold' do %>
+            <%= current_user.email.first.upcase %>
+          <% end %>
+        </li>
+      
+      <% else %> <!-- If user is not logged in -->
+        <li>
+          <%= link_to 'Home', root_path, class: 'text-white hover:bg-[#c89d76] px-3 py-2 rounded-md text-sm font-medium' %>
+        </li>
+        <li>
+          <%= link_to 'Log In', login_path, class: 'text-white hover:bg-[#c89d76] px-3 py-2 rounded-md text-sm font-medium' %>
+        </li>
+        <li>
+          <%= link_to 'Sign Up', signup_path, class: 'text-white hover:bg-[#c89d76] px-3 py-2 rounded-md text-sm font-medium' %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</nav>

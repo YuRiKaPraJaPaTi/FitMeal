@@ -1,0 +1,40 @@
+<%= form_with model: @meal_card, local: true, class: "max-w-xl mx-auto bg-[#c6bed0] p-6 rounded-xl shadow-md space-y-6" do |f| %>
+  <h2 class="text-2xl font-bold text-center text-[#615966]">Meal Card</h2>
+
+  <div>
+    <%= f.label :meal_type, class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= f.text_field :meal_type, placeholder: "e.g. Breakfast", class: "w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#c89d76]" %>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :protein, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.number_field :protein, step: 0.1, class: "w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#c89d76]" %>
+    </div>
+
+    <div>
+      <%= f.label :fat, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.number_field :fat, step: 0.1, class: "w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#c89d76]" %>
+    </div>
+
+    <div>
+      <%= f.label :carbohydrates, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.number_field :carbohydrates, step: 0.1, class: "w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#c89d76]" %>
+    </div>
+
+    <div>
+      <%= f.label :calories, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.number_field :calories, step: 0.1, class: "w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#c89d76]" %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :notes, class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= f.text_area :notes, rows: 3, placeholder: "Optional notes…", class: "w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#c89d76]" %>
+  </div>
+
+  <div class="text-center">
+    <%= f.submit "Save", class: "bg-[#3a3044] text-white font-semibold px-6 py-2 rounded-md hover:bg-[#c89d76] transition duration-300" %>
+  </div>
+  <%= link_to "← Back", meal_cards_path, class: "text-sm text-[#002D74] hover:underline" %>
+<% end %>

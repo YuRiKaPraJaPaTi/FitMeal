@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  meal_card: one
+  eaten_at: 2025-06-23 07:01:32
+
+two:
+  user: two
+  meal_card: two
+  eaten_at: 2025-06-23 07:01:32

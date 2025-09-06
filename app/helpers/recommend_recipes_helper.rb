@@ -1,0 +1,2 @@
+module RecommendRecipesHelper
+end

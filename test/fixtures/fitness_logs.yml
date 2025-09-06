@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  activity_type: MyString
+  duration_minutes: 1
+  met_value: 1.5
+  calories_burned: 1.5
+  performed_at: 2025-06-23 07:13:38
+
+two:
+  user: two
+  activity_type: MyString
+  duration_minutes: 1
+  met_value: 1.5
+  calories_burned: 1.5
+  performed_at: 2025-06-23 07:13:38

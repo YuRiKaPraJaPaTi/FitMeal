@@ -1,0 +1,43 @@
+
+
+<% if alert %>
+  <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:text-red-400" role="alert">
+    <span class="font-medium"><%= alert %></span>
+  </div>
+<% end %>
+
+
+    <div class="bg-[#c89d76] rounded-2xl flex md:flex-row max-w-3xl p-10 m-5 items-center justify-center">
+
+        <div class="w-full md:w-1/2 px-8">
+            <h2 class="font-bold text-3xl text-[#3a3044]">LogIn</h2>
+            <p class="text-sm mt-4 text-[#615966]">If you already a member, easily log in now.</p>
+
+            <form action="<%= session_path %>" method="post"class="flex flex-col gap-4">
+              <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+                <div class="mt-4">
+                  <label for="email" >Your email</label>
+                  <input type="email" name="email" id="email"  placeholder="name@example.com" required="" class="block shadow-sm rounded-md border px-3 py-2 mt-2 w-full">
+                </div>
+
+                <div>
+                  <label for="password" >Password</label>
+                  <input type="password" name="password" id="password" placeholder="••••••••" required="" class="block shadow-sm rounded-md border px-3 py-2 mt-2 w-full">
+                </div>
+              
+                <button class="bg-[#3a3044] text-white py-2 rounded-xl hover:scale-105 duration-300 hover:bg-[#3a3044] font-medium" type="submit">Login</button>
+            </form>
+          
+          
+            <div class="mt-10 text-sm border-b border-gray-500 py-5 playfair tooltip">Forget password?</div>
+
+            <div class="mt-4 text-sm flex justify-between items-center container-mr">
+                <p class="mr-3 md:mr-0 ">If you don't have an account..</p>
+                <%= link_to "SignUp", signup_path, class: "underline hover:border text-[#3a3044] hover:border-gray-400 rounded-xl py-2 px-5 hover:scale-110 hover:bg-[#3a3044] hover:text-white font-semibold duration-300" %>
+            </div>
+        </div>
+
+        <div class="md:block hidden w-1/2">
+            <img class="rounded-2xl max-h-[400px]" src="https://images.unsplash.com/photo-1552010099-5dc86fcfaa38?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NzEyNjZ8MHwxfHNlYXJjaHwxfHxmcmVzaHxlbnwwfDF8fHwxNzEyMTU4MDk0fDA&ixlib=rb-4.0.3&q=80&w=1080" alt="login form image">
+        </div>
+    </div>

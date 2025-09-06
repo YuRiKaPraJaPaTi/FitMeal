@@ -1,0 +1,22 @@
+<div class="max-w-xl mx-auto bg-white rounded-xl shadow-md p-6 mt-10 space-y-4">
+  <h1 class="text-3xl font-bold text-[#002D74]"><%= @meal_card.meal_type %> Meal</h1>
+
+  <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-gray-700">
+    <p><span class="font-semibold">Protein:</span> <%= @meal_card.protein %>g</p>
+    <p><span class="font-semibold">Fat:</span> <%= @meal_card.fat %>g</p>
+    <p><span class="font-semibold">Carbohydrates:</span> <%= @meal_card.carbohydrates %>g</p>
+    <p><span class="font-semibold">Calories:</span> <%= @meal_card.calories %> kcal</p>
+  </div>
+
+  <% if @meal_card.notes.present? %>
+    <div class="pt-4">
+      <p class="font-semibold text-gray-800">Notes:</p>
+      <p class="text-gray-600"><%= @meal_card.notes %></p>
+    </div>
+  <% end %>
+
+  <div class="pt-6">
+    <%= link_to "← Back to Meal Cards", meal_cards_path,
+        class: "inline-block bg-[#002D74] text-white px-4 py-2 rounded hover:bg-[#205685] transition duration-300" %>
+  </div>
+</div>

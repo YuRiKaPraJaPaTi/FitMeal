@@ -1,0 +1,27 @@
+<h1 class="text-3xl font-semibold mb-6 text-[#002D74]">Log a Meal</h1>
+
+<%= form_with model: @meal_log, local: true do |f| %>
+  <div class="space-y-6 max-w-xl mx-auto p-6 bg-white rounded-lg shadow-md">
+    
+    <!-- Meal Card Selection -->
+    <div>
+      <%= f.label :meal_card_id, "Select Meal Card", class: "block text-lg font-medium text-gray-700 mb-2" %>
+      <%= f.collection_select :meal_card_id, @meal_cards, :id, lambda { |meal_card| "Meal ID: #{meal_card.id} - #{meal_card.meal_type.capitalize}" }, prompt: "Choose a Meal...", class: "w-full border border-gray-300 rounded px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500" %>
+    </div>
+
+    <!-- Date and Time Selection -->
+    <div>
+      <%= f.label :eaten_at, "Date & Time of Meal", class: "block text-lg font-medium text-gray-700 mb-2" %>
+      <%= f.datetime_select :eaten_at, class: "w-full border border-gray-300 rounded px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500" %>
+    </div>
+
+    <!-- Submit Button -->
+    <div>
+      <%= f.submit "Log Meal", class: "w-full bg-green-500 text-white py-3 rounded hover:bg-green-600 transition duration-300" %>
+    </div>
+
+    <%= link_to "← Back", meal_logs_path, class: "text-sm text-[#002D74] hover:underline" %>
+
+  </div>
+<% end %>
+

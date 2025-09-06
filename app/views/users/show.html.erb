@@ -1,0 +1,26 @@
+<div class="relative bg-[#c6bed0] rounded-lg p-6 pt-10 max-w-xl mx-auto mt-10">
+  <!-- Floating Large Label on Top-Right -->
+  <h4 class="absolute -top-6 right-7 bg-[#c6bed0] px-4 text-3xl font-bold rounded-lg text-[#3a3044]">User Info</h4>
+
+  <div class="flex justify-end mt-1">
+    <%= button_to 'Log Out', logout_path, method: :delete,
+        class: 'text-white bg-[#3a3044] hover:bg-[#c89d76] px-4 py-2 rounded-md font-medium text-sm' %>
+  </div>
+
+  <div class="space-y-2 mb-6 text-gray-800">
+    <p class="text-lg"><strong>Username:</strong> <%= @user.username %></p>
+    <p class="text-lg"><strong>Email:</strong> <%= @user.email %></p>
+  </div>
+
+  <% if @user == current_user %>
+    <div class="flex flex-wrap gap-3">
+      <%= link_to "Edit Profile", edit_user_path(@user), class: "px-4 py-2 rounded-md bg-[#3a3044] text-white hover:bg-[#c89d76] font-medium text-sm" %>
+
+      <%= button_to "Delete Account", @user, method: :delete,
+          data: { turbo_confirm: "Are you sure you want to delete your account?" },
+          class: "px-4 py-2 rounded-md bg-red-600 hover:bg-red-500 text-white font-medium text-sm" %>
+    </div>
+  <% end %>
+
+  
+</div>

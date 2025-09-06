@@ -1,0 +1,57 @@
+<%= form_with(model: user, class: "contents") do |form| %>
+  <% if user.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(user.errors.count, "error") %> prohibited this user from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="bg-[#c89d76] rounded-2xl flex max-w-3xl p-5 m-3 items-center justify-center">
+
+        <div class="w-full px-8">
+            <h2 class="font-bold text-3xl text-[#3a3044]">SignUp</h2>
+            <p class="text-sm mt-4 text-[#615966]">If you not a member, easily sign up now.</p>
+            
+            <div class="my-4">
+            <%= form.label :username %>
+            <%= form.text_field :username, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": user.errors[:username].none?, "border-red-400 focus:outline-red-600": user.errors[:username].any?}] %>
+          </div>
+
+          <div class="my-2">
+            <%= form.label :email %>
+            <%= form.text_field :email, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": user.errors[:email].none?, "border-red-400 focus:outline-red-600": user.errors[:email].any?}] %>
+          </div>
+
+          <div class="my-2">
+            <%= form.label :password %>
+            <%= form.password_field :password, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": user.errors[:password].none?, "border-red-400 focus:outline-red-600": user.errors[:password].any?}] %>
+          </div>
+
+          <div class="my-2">
+            <%= form.label :password_confirmation %>
+            <%= form.password_field :password_confirmation, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": user.errors[:password_confirmation].none?, "border-red-400 focus:outline-red-600": user.errors[:password_confirmation].any?}] %>
+          </div>
+
+          <div class="inline">
+            <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-[#3a3044] text-[#c89d76] hover:text-white inline-block font-medium cursor-pointer" %>
+          </div>
+
+          <div class="mt-4 text-sm flex justify-between items-center container-mr">
+                <p class="mr-3">If you have an account..</p>
+                <%= link_to "LogIn", login_path, class: "underline hover:border text-[#3a3044] hover:border-gray-400 rounded-xl py-2 px-5 hover:scale-110 hover:bg-[#3a3044] hover:text-white font-semibold duration-300" %>
+            </div>
+
+        </div>
+  </div>
+
+  
+  
+<% end %>
+
+
+
